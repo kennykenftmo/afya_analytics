@@ -1,0 +1,99 @@
+INFO 2026-04-24 18:48:18,867 autoreload 14728 8936 Watching for file changes with StatReloader
+INFO 2026-04-24 18:55:30,126 autoreload 8484 8800 Watching for file changes with StatReloader
+WARNING 2026-04-24 18:55:48,599 log 8484 14392 Not Found: /
+WARNING 2026-04-24 18:55:51,060 log 8484 14392 Not Found: /favicon.ico
+WARNING 2026-04-24 18:57:28,036 log 8484 14392 Not Found: /
+WARNING 2026-04-24 19:01:00,370 log 8484 17468 Not Found: /favicon.ico
+INFO 2026-04-24 19:02:36,753 autoreload 13616 15276 Watching for file changes with StatReloader
+WARNING 2026-04-24 19:04:41,525 log 8484 12732 Not Found: /
+WARNING 2026-04-24 19:04:41,723 log 8484 12732 Not Found: /
+INFO 2026-04-24 19:12:56,476 utils 8484 15952 Initiating handshake with https://staging.collabmed.net/api/external/initiate-handshake
+INFO 2026-04-24 19:12:56,477 utils 8484 15952 Request body: {'platform_name': 'Test Platform v2', 'platform_key': 'afya_2d00d74512953c933172ab924f5073fa', 'platform_secret': 'e0502a5c052842cf19d0305455437b791d201761c88e2ad641680b2d5d356ba8', 'callback_url': 'http://localhost:8000/callback/'}
+ERROR 2026-04-24 19:13:18,082 utils 8484 15952 Error initiating handshake: HTTPSConnectionPool(host='staging.collabmed.net', port=443): Max retries exceeded with url: /api/external/initiate-handshake (Caused by ConnectTimeoutError(<HTTPSConnection(host='staging.collabmed.net', port=443) at 0x210c0b85550>, 'Connection to staging.collabmed.net timed out. (connect timeout=30)'))
+ERROR 2026-04-24 19:13:18,083 views 8484 15952 Handshake initiation error: Handshake initiation failed: HTTPSConnectionPool(host='staging.collabmed.net', port=443): Max retries exceeded with url: /api/external/initiate-handshake (Caused by ConnectTimeoutError(<HTTPSConnection(host='staging.collabmed.net', port=443) at 0x210c0b85550>, 'Connection to staging.collabmed.net timed out. (connect timeout=30)'))
+ERROR 2026-04-24 19:13:18,084 log 8484 15952 Internal Server Error: /handshake/initiate/
+INFO 2026-04-24 19:13:30,416 utils 8484 12044 Initiating handshake with https://staging.collabmed.net/api/external/initiate-handshake
+INFO 2026-04-24 19:13:30,417 utils 8484 12044 Request body: {'platform_name': 'Test Platform v2', 'platform_key': 'afya_2d00d74512953c933172ab924f5073fa', 'platform_secret': 'e0502a5c052842cf19d0305455437b791d201761c88e2ad641680b2d5d356ba8', 'callback_url': 'http://localhost:8000/callback/'}
+ERROR 2026-04-24 19:13:42,440 utils 8484 12044 Error initiating handshake: HTTPSConnectionPool(host='staging.collabmed.net', port=443): Max retries exceeded with url: /api/external/initiate-handshake (Caused by NameResolutionError("HTTPSConnection(host='staging.collabmed.net', port=443): Failed to resolve 'staging.collabmed.net' ([Errno 11001] getaddrinfo failed)"))
+ERROR 2026-04-24 19:13:42,441 views 8484 12044 Handshake initiation error: Handshake initiation failed: HTTPSConnectionPool(host='staging.collabmed.net', port=443): Max retries exceeded with url: /api/external/initiate-handshake (Caused by NameResolutionError("HTTPSConnection(host='staging.collabmed.net', port=443): Failed to resolve 'staging.collabmed.net' ([Errno 11001] getaddrinfo failed)"))
+ERROR 2026-04-24 19:13:42,442 log 8484 12044 Internal Server Error: /handshake/initiate/
+INFO 2026-04-24 19:14:22,218 autoreload 9408 14144 Watching for file changes with StatReloader
+WARNING 2026-04-24 19:14:48,026 log 8484 15844 Not Found: /
+WARNING 2026-04-24 19:15:51,110 log 8484 15280 Not Found: /favicon.ico
+INFO 2026-04-24 19:15:52,872 utils 8484 15280 Initiating handshake with https://staging.collabmed.net/api/external/initiate-handshake
+INFO 2026-04-24 19:15:52,873 utils 8484 15280 Request body: {'platform_name': 'Test Platform v2', 'platform_key': 'afya_2d00d74512953c933172ab924f5073fa', 'platform_secret': 'e0502a5c052842cf19d0305455437b791d201761c88e2ad641680b2d5d356ba8', 'callback_url': 'http://localhost:8000/callback/'}
+INFO 2026-04-24 19:16:08,284 utils 8484 15280 Response status code: 200
+INFO 2026-04-24 19:16:08,284 utils 8484 15280 Response body: {"success":true,"message":"Handshake initiated successfully","data":{"handshake_token":"FkVrCTRFB1X1zUIdzx9cJZAsPGRy6Zq6Kn3VfrJNXGqCVMUHhEYYPPeQJkkUogNn","expires_at":"2026-04-24T19:31:08+03:00","expires_in_seconds":900,"next_step":"Complete handshake using \/api\/external\/complete-handshake"}}
+INFO 2026-04-24 19:16:08,345 views 8484 15280 Handshake initiated successfully! Token stored with ID: 1
+INFO 2026-04-24 19:16:08,345 views 8484 15280 Token expires at: 2026-04-24 19:31:08+03:00
+WARNING 2026-04-24 19:16:36,433 log 8484 16564 Not Found: /favicon.ico
+INFO 2026-04-24 19:16:43,598 utils 8484 16564 Initiating handshake with https://staging.collabmed.net/api/external/initiate-handshake
+INFO 2026-04-24 19:16:43,599 utils 8484 16564 Request body: {'platform_name': 'Test Platform v2', 'platform_key': 'afya_2d00d74512953c933172ab924f5073fa', 'platform_secret': 'e0502a5c052842cf19d0305455437b791d201761c88e2ad641680b2d5d356ba8', 'callback_url': 'http://localhost:8000/callback/'}
+ERROR 2026-04-24 19:17:31,849 utils 8484 16564 Error initiating handshake: HTTPSConnectionPool(host='staging.collabmed.net', port=443): Read timed out. (read timeout=30)
+ERROR 2026-04-24 19:17:31,850 views 8484 16564 Handshake initiation error: Handshake initiation failed: HTTPSConnectionPool(host='staging.collabmed.net', port=443): Read timed out. (read timeout=30)
+ERROR 2026-04-24 19:17:31,851 log 8484 16564 Internal Server Error: /handshake/initiate/
+INFO 2026-04-25 07:45:04,644 autoreload 9016 5744 Watching for file changes with StatReloader
+WARNING 2026-04-25 07:45:14,237 log 9016 9260 Not Found: /
+WARNING 2026-04-25 07:45:16,133 log 9016 5400 Not Found: /favicon.ico
+WARNING 2026-04-25 07:45:31,251 log 9016 1680 Not Found: /initiate/handshake
+WARNING 2026-04-25 07:45:52,132 log 9016 15216 Not Found: /initiate-handshake
+WARNING 2026-04-25 07:49:45,813 log 9016 7512 Not Found: /favicon.ico
+INFO 2026-04-25 07:49:59,189 utils 9016 7512 Initiating handshake with https://staging.collabmed.net/api/external/initiate-handshake
+INFO 2026-04-25 07:49:59,190 utils 9016 7512 Request body: {'platform_name': 'Test Platform v2', 'platform_key': 'afya_2d00d74512953c933172ab924f5073fa', 'platform_secret': 'e0502a5c052842cf19d0305455437b791d201761c88e2ad641680b2d5d356ba8', 'callback_url': 'http://localhost:8000/callback/'}
+INFO 2026-04-25 07:50:19,218 utils 9016 7512 Response status code: 200
+INFO 2026-04-25 07:50:19,218 utils 9016 7512 Response body: {"success":true,"message":"Handshake initiated successfully","data":{"handshake_token":"VMIsw2k4yI1nlgAqBh95BohyXs5QhT96pBjEq78kHqrr0DJNXCGpry58rUQDDSbJ","expires_at":"2026-04-25T08:05:18+03:00","expires_in_seconds":900,"next_step":"Complete handshake using \/api\/external\/complete-handshake"}}
+INFO 2026-04-25 07:50:19,250 views 9016 7512 Handshake initiated successfully! Token stored with ID: 2
+INFO 2026-04-25 07:50:19,251 views 9016 7512 Token expires at: 2026-04-25 08:05:18+03:00
+INFO 2026-04-25 07:50:56,382 views 9016 7512 Valid token found. Expires at: 2026-04-25 05:05:18+00:00
+INFO 2026-04-25 07:50:56,384 utils 9016 7512 Completing handshake at https://staging.collabmed.net/api/external/complete-handshake
+INFO 2026-04-25 07:50:56,384 utils 9016 7512 Using handshake token: VMIsw2k4yI1nlgAqBh95...
+INFO 2026-04-25 07:50:59,681 utils 9016 7512 Response status code: 200
+INFO 2026-04-25 07:50:59,682 utils 9016 7512 Response body: {"success":true,"message":"Handshake completed successfully","data":{"access_token":"zh9m2FPkjT4VWDkOMegtFNcL0FVelz7MjmOrsiCfk5xkMFLj6L3GeoLUsybW0ftP.MTc3NzA5MjY1OQ==","refresh_token":"lOIJ8SmAdA5WAhkx3k21sdPtEXp9Z88WqnDDjC2Mbbqbftn473QKZBtUI1XsOVba.MTc3NzA5MjY1OQ==","token_type":"Bearer","expires_at":"2026-04-25T13:50:59+03:00","expires_in_seconds":21600,"platform_name":"Test Platform v2"}}
+INFO 2026-04-25 07:50:59,707 views 9016 7512 Handshake completed successfully! Access token stored with ID: 1
+INFO 2026-04-25 07:50:59,708 views 9016 7512 Access token expires at: 2026-04-25 13:50:59+03:00
+WARNING 2026-04-25 07:52:28,885 views 9016 7512 Token VMIsw2k4yI1nlgAqBh95... not found in database
+INFO 2026-04-25 07:52:28,885 utils 9016 7512 Completing handshake at https://staging.collabmed.net/api/external/complete-handshake
+INFO 2026-04-25 07:52:28,888 utils 9016 7512 Using handshake token: VMIsw2k4yI1nlgAqBh95...
+INFO 2026-04-25 07:52:37,689 utils 9016 7512 Response status code: 401
+INFO 2026-04-25 07:52:37,689 utils 9016 7512 Response body: {"success":false,"message":"Invalid or expired handshake token"}
+ERROR 2026-04-25 07:52:37,690 utils 9016 7512 Error completing handshake: 401 Client Error: Unauthorized for url: https://staging.collabmed.net/api/external/complete-handshake
+ERROR 2026-04-25 07:52:37,690 views 9016 7512 Handshake completion error: Handshake completion failed: 401 Client Error: Unauthorized for url: https://staging.collabmed.net/api/external/complete-handshake
+ERROR 2026-04-25 07:52:37,694 log 9016 7512 Internal Server Error: /handshake/complete/
+WARNING 2026-04-25 09:18:34,747 log 9016 2768 Not Found: /integration/callback/
+WARNING 2026-04-25 09:18:34,880 log 9016 2768 Not Found: /favicon.ico
+INFO 2026-04-25 13:04:19,426 autoreload 18020 13144 Watching for file changes with StatReloader
+WARNING 2026-04-25 13:05:11,496 log 18020 16544 Not Found: /
+WARNING 2026-04-25 13:05:13,556 log 18020 16544 Not Found: /favicon.ico
+INFO 2026-04-25 13:05:39,610 utils 18020 16544 Initiating handshake with https://staging.collabmed.net/api/external/initiate-handshake
+INFO 2026-04-25 13:05:39,612 utils 18020 16544 Request body: {'platform_name': 'Test Platform v2', 'platform_key': 'afya_2d00d74512953c933172ab924f5073fa', 'platform_secret': 'e0502a5c052842cf19d0305455437b791d201761c88e2ad641680b2d5d356ba8', 'callback_url': 'http://localhost:8000/callback/'}
+INFO 2026-04-25 13:05:41,741 utils 18020 16544 Response status code: 200
+INFO 2026-04-25 13:05:41,742 utils 18020 16544 Response body: {"success":true,"message":"Handshake initiated successfully","data":{"handshake_token":"WYc1HQ2JMqFDSL6bwLBRoGYwkIPADc8hHmSSKkWxncfCucOtmFXq6rMAxRafvwWr","expires_at":"2026-04-25T13:20:41+03:00","expires_in_seconds":900,"next_step":"Complete handshake using \/api\/external\/complete-handshake"}}
+INFO 2026-04-25 13:05:41,772 views 18020 16544 Handshake initiated successfully! Token stored with ID: 3
+INFO 2026-04-25 13:05:41,774 views 18020 16544 Token expires at: 2026-04-25 13:20:41+03:00
+INFO 2026-04-25 13:06:08,124 views 18020 16544 Valid token found. Expires at: 2026-04-25 10:20:41+00:00
+INFO 2026-04-25 13:06:08,125 utils 18020 16544 Completing handshake at https://staging.collabmed.net/api/external/complete-handshake
+INFO 2026-04-25 13:06:08,126 utils 18020 16544 Using handshake token: WYc1HQ2JMqFDSL6bwLBR...
+INFO 2026-04-25 13:06:09,901 utils 18020 16544 Response status code: 200
+INFO 2026-04-25 13:06:09,902 utils 18020 16544 Response body: {"success":true,"message":"Handshake completed successfully","data":{"access_token":"LfIrOHtuV9XaEEfhL2NavJ1aZMF00xTzuJcbucRSqSApvB2E8okGUENOSk3vRWdk.MTc3NzExMTU2OQ==","refresh_token":"F1SVkdvAxyKvVYVbLHs6KgaB7Z1UL6Wqihwjxhtan0edcZTMj9qehy0yJQpf1lGA.MTc3NzExMTU2OQ==","token_type":"Bearer","expires_at":"2026-04-25T19:06:09+03:00","expires_in_seconds":21600,"platform_name":"Test Platform v2"}}
+INFO 2026-04-25 13:06:09,920 views 18020 16544 Handshake completed successfully! Access token stored with ID: 2
+INFO 2026-04-25 13:06:09,920 views 18020 16544 Access token expires at: 2026-04-25 19:06:09+03:00
+WARNING 2026-04-25 13:12:10,404 log 18020 17804 Not Found: /callback/
+WARNING 2026-04-25 13:12:12,072 log 18020 17804 Not Found: /favicon.ico
+WARNING 2026-04-25 19:48:07,861 log 18020 8460 Not Found: /
+WARNING 2026-04-25 19:48:28,683 log 18020 8460 Not Found: /
+INFO 2026-04-25 19:49:24,471 utils 18020 8460 Initiating handshake with https://staging.collabmed.net/api/external/initiate-handshake
+INFO 2026-04-25 19:49:24,471 utils 18020 8460 Request body: {'platform_name': 'Test Platform v2', 'platform_key': 'afya_2d00d74512953c933172ab924f5073fa', 'platform_secret': 'e0502a5c052842cf19d0305455437b791d201761c88e2ad641680b2d5d356ba8', 'callback_url': 'http://localhost:8000/callback/'}
+INFO 2026-04-25 19:49:28,702 utils 18020 8460 Response status code: 200
+INFO 2026-04-25 19:49:28,702 utils 18020 8460 Response body: {"success":true,"message":"Handshake initiated successfully","data":{"handshake_token":"LfYCfnBVncWE1VZQJEnxdRYIvUkfh4n9RqGMT6TpS77CG47VZZmCIRKTsUBJ14Do","expires_at":"2026-04-25T20:04:28+03:00","expires_in_seconds":900,"next_step":"Complete handshake using \/api\/external\/complete-handshake"}}
+INFO 2026-04-25 19:49:28,764 views 18020 8460 Handshake initiated successfully! Token stored with ID: 4
+INFO 2026-04-25 19:49:28,765 views 18020 8460 Token expires at: 2026-04-25 20:04:28+03:00
+WARNING 2026-04-25 19:49:45,835 log 18020 15448 Not Found: /.well-known/appspecific/com.chrome.devtools.json
+INFO 2026-04-25 19:52:23,619 views 18020 15448 Valid token found. Expires at: 2026-04-25 17:04:28+00:00
+INFO 2026-04-25 19:52:23,620 utils 18020 15448 Completing handshake at https://staging.collabmed.net/api/external/complete-handshake
+INFO 2026-04-25 19:52:23,621 utils 18020 15448 Using handshake token: LfYCfnBVncWE1VZQJEnx...
+INFO 2026-04-25 19:52:27,602 utils 18020 15448 Response status code: 200
+INFO 2026-04-25 19:52:27,603 utils 18020 15448 Response body: {"success":true,"message":"Handshake completed successfully","data":{"access_token":"x00UGVLOmhPJvwLmxQdlylDgjws92bR5eQU3sBz0DYA0Uy0HCW76c42ggGVOQKBH.MTc3NzEzNTk0Nw==","refresh_token":"88isozNnHGL9QYcPWVxcXeZvedoDo11wTq5YPKJ048JATeGugIYzZdt85YPMUSTg.MTc3NzEzNTk0Nw==","token_type":"Bearer","expires_at":"2026-04-26T01:52:27+03:00","expires_in_seconds":21600,"platform_name":"Test Platform v2"}}
+INFO 2026-04-25 19:52:27,630 views 18020 15448 Handshake completed successfully! Access token stored with ID: 3
+INFO 2026-04-25 19:52:27,630 views 18020 15448 Access token expires at: 2026-04-26 01:52:27+03:00
+WARNING 2026-04-25 20:06:07,087 log 18020 19552 Bad Request: /handshake/complete/
+WARNING 2026-04-25 20:07:56,020 log 18020 19552 Bad Request: /handshake/complete/

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Handshake</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .input-group {
+            margin: 20px 0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            resize: vertical;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            display: block;
+        }
+        
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            display: block;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .token-preview {
+            font-family: monospace;
+            background: #f0f0f0;
+            padding: 5px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Step 2: Complete Handshake</h1>
+            <div class="subtitle">
+                Complete the authentication process using your handshake token
+            </div>
+            
+            <div class="warning-box">
+                <strong>CRITICAL:</strong> The handshake token expires in <strong>15 minutes</strong> from when it was created!
+            </div>
+            
+            <div class="input-group">
+                <label for="tokenInput">Handshake Token:</label>
+                <textarea id="tokenInput" rows="3" placeholder="Paste your handshake token here..."></textarea>
+                <div class="info-box">
+                    <strong>Tip:</strong> If you just completed Step 1, the token was automatically saved.
+                    <span id="autoTokenPreview" style="display: block; margin-top: 5px;"></span>
+                </div>
+            </div>
+            
+            <button id="completeBtn" onclick="completeHandshake()">
+                Complete Handshake
+            </button>
+            
+            <div id="result" class="result"></div>
+        </div>
+        
+        <div class="card" style="display: none;" id="successCard">
+            <div style="text-align: center;">
+                <h2>Authentication Successful!</h2>
+                <p style="margin-top: 10px;">You are now authenticated with the Afyanalytics Platform</p>
+                <div class="info-box" style="text-align: left;">
+                    <strong>What's Next?</strong><br>
+                    • Access tokens have been stored securely in the database<br>
+                    • You can now make authenticated API calls<br>
+                    • Tokens will automatically refresh when expired (if implemented)<br><br>
+                    <strong>Check Status:</strong> <a href="/handshake/status/">/handshake/status/</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Check for token in sessionStorage from Step 1
+        const savedToken = sessionStorage.getItem('handshake_token');
+        if (savedToken) {
+            document.getElementById('tokenInput').value = savedToken;
+            document.getElementById('autoTokenPreview').innerHTML = 
+                `Token loaded from previous step: <span class="token-preview">${savedToken.substring(0, 50)}...</span>`;
+            
+            const expiresAt = sessionStorage.getItem('expires_at');
+            if (expiresAt) {
+                const expiresDate = new Date(expiresAt);
+                const now = new Date();
+                const minutesLeft = Math.floor((expiresDate - now) / 60000);
+                
+                if (minutesLeft > 0) {
+                    document.getElementById('autoTokenPreview').innerHTML += 
+                        `<br>This token expires in ${minutesLeft} minutes!`;
+                } else {
+                    document.getElementById('autoTokenPreview').innerHTML += 
+                        `<br>This token has EXPIRED! Please go back to Step 1.`;
+                }
+            }
+        }
+        
+        async function completeHandshake() {
+            const button = document.getElementById('completeBtn');
+            const resultDiv = document.getElementById('result');
+            const tokenInput = document.getElementById('tokenInput');
+            const handshakeToken = tokenInput.value.trim();
+            
+            if (!handshakeToken) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = 'Please enter a handshake token!';
+                return;
+            }
+            
+            // Disable button and show loading
+            button.disabled = true;
+            button.innerHTML = '<span class="loading"></span> Completing handshake...';
+            
+            try {
+                const response = await fetch('/handshake/complete/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        handshake_token: handshakeToken
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>Handshake Completed Successfully!</strong><br><br>
+                        <strong>Authentication Details:</strong><br>
+                        • Token Type: ${data.data.token_type}<br>
+                        • Platform: ${data.data.platform_name}<br>
+                        • Expires At: ${new Date(data.data.expires_at).toLocaleString()}<br>
+                        • Valid For: ${data.data.expires_in_seconds} seconds (6 hours)<br>
+                        • Access Token Stored: ${data.data.access_token_stored}<br><br>
+                        
+                        <div style="background:#d4edda; padding:10px; border-radius:5px;">
+                            <strong>🎉 Success!</strong> Your platform is now authenticated with Afyanalytics!
+                        </div>
+                    `;
+                    
+                    // Clear session storage and show success card
+                    sessionStorage.removeItem('handshake_token');
+                    sessionStorage.removeItem('expires_at');
+                    document.getElementById('successCard').style.display = 'block';
+                    
+                } else {
+                    resultDiv.className = 'result error';
+                    let errorMessage = data.error || 'Unknown error';
+                    
+                    if (errorMessage.includes('expired')) {
+                        errorMessage = 'Handshake token has expired! Please go back to Step 1 and initiate a new handshake.';
+                    }
+                    
+                    resultDiv.innerHTML = `
+                        <strong>Handshake Failed!</strong><br><br>
+                        Error: ${errorMessage}<br><br>
+                        <strong>Possible solutions:</strong><br>
+                        • Make sure the token hasn't expired (15 minute window)<br>
+                        • Check if you're using the correct token<br>
+                        • Try initiating a new handshake from Step 1
+                    `;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <strong>Network Error!</strong><br><br>
+                    ${error.message}<br><br>
+                    Make sure the server is running.
+                `;
+            } finally {
+                button.disabled = false;
+                button.innerHTML = 'Complete Handshake';
+            }
+        }
+    </script>
+</body>
+</html>
